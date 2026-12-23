@@ -1,0 +1,30 @@
+{
+  "siteName": "Go Bus City Travel",
+  "brand": "GO BUS Chicago City Tour",
+  "phone": "(312) 414-6559",
+  "phoneE164": "+13124146559",
+  "whatsapp": "13124146559",
+  "email": "hello@gobuschicago.com",
+  "address": "Michigan Ave & Monroe St, Chicago, IL 60603",
+  "serviceArea": "Chicago, Chicagoland & suburbs",
+  "passengerRange": "25 to 56",
+  "heroTitle": "Charter buses for <em>every group</em> in Chicago.",
+  "heroLead": "Modern coaches and professional drivers for groups of 25 to 56. One clear price, no surprises.",
+  "serviceStrip": [
+    "Corporate shuttles",
+    "Wedding guest shuttles",
+    "O'Hare & Midway transfers",
+    "School field trips",
+    "Team & fan travel",
+    "Private Chicago tours",
+    "Hourly charters"
+  ],
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "youtube": "",
+    "linkedin": "",
+    "x": ""
+  }
+}

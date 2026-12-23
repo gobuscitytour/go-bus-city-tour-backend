@@ -1,0 +1,51 @@
+[
+  {
+    "question": "How much does it cost to rent a charter bus in Chicago?",
+    "answer": "Price depends on your date, how many hours you need the bus, the vehicle size and the distance. Send your trip details through our quote form and we reply with a clear, all-in price and availability.",
+    "category": "general",
+    "order": 1,
+    "published": true
+  },
+  {
+    "question": "What size bus do I need for my group?",
+    "answer": "Our passenger van seats up to 14, our mid-size coach up to 35 and our full-size motorcoach up to 56. Tell us your group size and luggage and we will match the right vehicle, or combine vehicles for larger groups.",
+    "category": "general",
+    "order": 2,
+    "published": true
+  },
+  {
+    "question": "Do you offer group transfers to O'Hare and Midway?",
+    "answer": "Yes. We run group pickups and drop-offs at both O'Hare International and Chicago Midway for teams, conferences, wedding guests and tour groups.",
+    "category": "general",
+    "order": 3,
+    "published": true
+  },
+  {
+    "question": "Can I book a one-way, round-trip or hourly charter?",
+    "answer": "Yes. You can book a one-way transfer, a round trip, or a multi-stop hourly charter where the bus and driver stay with your group for the day.",
+    "category": "general",
+    "order": 4,
+    "published": true
+  },
+  {
+    "question": "How far in advance should I book a charter bus?",
+    "answer": "As early as you can, especially for weekends, wedding season, graduations and major Chicago events. Larger coaches are the first to book out, so request a quote as soon as you have a date.",
+    "category": "general",
+    "order": 5,
+    "published": true
+  },
+  {
+    "question": "What is the GoBus Chicago City Tour?",
+    "answer": "A guided 90-minute sightseeing loop past 18+ Chicago landmarks, including Cloud Gate, Navy Pier, the Chicago Riverwalk, Willis Tower and Museum Campus. It launches in April 2027 with 4 daily departures and adult tickets at $45.",
+    "category": "general",
+    "order": 6,
+    "published": true
+  },
+  {
+    "question": "Where does the Chicago City Tour depart from?",
+    "answer": "The tour departs from Michigan Ave & Monroe St, Chicago, IL 60603, in the Loop, steps from Millennium Park and the Art Institute. Tickets are booked online with QR boarding.",
+    "category": "general",
+    "order": 7,
+    "published": true
+  }
+]

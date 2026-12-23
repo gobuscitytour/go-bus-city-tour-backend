@@ -1,0 +1,38 @@
+[
+  {
+    "quoteHtml": "Three shuttles, two hotels and 140 guests. Every pickup was <em>on time</em>, and our planner <em>never had to make</em> a single call.",
+    "author": "[Client name]",
+    "context": "Wedding, [Venue], Chicago",
+    "rating": 5,
+    "image": {
+      "src": "https://images.unsplash.com/photo-1655923326999-1082b922946a?auto=format&fit=crop&q=80",
+      "alt": "Wedding guests boarding a shuttle"
+    },
+    "order": 1,
+    "published": true
+  },
+  {
+    "quoteHtml": "Our conference shuttle ran all three days <em>without a hitch.</em> Clean coach, great driver and a <em>clear invoice.</em>",
+    "author": "[Client name]",
+    "context": "Events manager, [Company]",
+    "rating": 5,
+    "image": {
+      "src": "https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80",
+      "alt": "Charter coach on a downtown Chicago street"
+    },
+    "order": 2,
+    "published": true
+  },
+  {
+    "quoteHtml": "Booked a 56-seater for our field trip. The driver was <em>patient with the kids</em> and had us <em>back early.</em>",
+    "author": "[Client name]",
+    "context": "Teacher, [School]",
+    "rating": 5,
+    "image": {
+      "src": "https://images.unsplash.com/photo-1587232439648-04e7feaf1777?auto=format&fit=crop&q=80",
+      "alt": "Yellow school bus on the road"
+    },
+    "order": 3,
+    "published": true
+  }
+]

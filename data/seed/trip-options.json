@@ -1,0 +1,68 @@
+[
+  {
+    "key": "one-way",
+    "title": "One way",
+    "description": "We pick you up and drop you at your destination. Simple, direct and on time.",
+    "badge": {
+      "symbol": "→",
+      "label": "one way"
+    },
+    "bestFor": [
+      "Airport",
+      "Events",
+      "Drop-offs"
+    ],
+    "quoteValue": "One way",
+    "image": {
+      "src": "/assets/img/trip-one-way.jpg",
+      "alt": "GoBus coach dropping off travellers at O'Hare airport",
+      "focus": "62% 50%"
+    },
+    "order": 1,
+    "published": true
+  },
+  {
+    "key": "round-trip",
+    "title": "Round trip",
+    "description": "We take you there and bring you back, with the return time set in advance.",
+    "badge": {
+      "symbol": "⇄",
+      "label": "round trip"
+    },
+    "bestFor": [
+      "Weddings",
+      "School trips",
+      "Games"
+    ],
+    "quoteValue": "Round trip",
+    "image": {
+      "src": "/assets/img/trip-round-trip.jpg",
+      "alt": "GoBus coach outside the Chicago Theatre for a night out",
+      "focus": "58% 50%"
+    },
+    "order": 2,
+    "published": true
+  },
+  {
+    "key": "hourly",
+    "title": "Hourly",
+    "description": "Keep the vehicle and driver with you for as long as you need, with as many stops as you like.",
+    "badge": {
+      "symbol": "1h",
+      "label": "per hour"
+    },
+    "bestFor": [
+      "City tours",
+      "Multi-stop",
+      "Nights out"
+    ],
+    "quoteValue": "Multi-stop / hourly",
+    "image": {
+      "src": "/assets/img/trip-hourly.jpg",
+      "alt": "GoBus coach at Buckingham Fountain on a Chicago city tour",
+      "focus": "55% 50%"
+    },
+    "order": 3,
+    "published": true
+  }
+]

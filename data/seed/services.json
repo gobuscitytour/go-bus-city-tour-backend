@@ -1,0 +1,249 @@
+[
+  {
+    "slug": "weddings",
+    "title": "Wedding transport services",
+    "serviceName": "Weddings",
+    "summary": "Guest shuttles between ceremony, reception and hotels, running to your schedule so nobody misses a moment.",
+    "tagline": {
+      "highlight": "Every guest",
+      "rest": "arrives,",
+      "em": "no one misses a moment."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1655923326999-1082b922946a?auto=format&fit=crop&q=80",
+      "alt": "Wedding guests boarding a shuttle",
+      "focus": "50% 50%"
+    },
+    "featured": true,
+    "order": 1,
+    "published": true
+  },
+  {
+    "slug": "family-reunions",
+    "title": "Family reunions",
+    "serviceName": "Family Reunions",
+    "summary": "Bring relatives from hotels, homes and the airport to the party, picnic or dinner, and everyone back again afterwards.",
+    "tagline": {
+      "highlight": "The whole family,",
+      "rest": "",
+      "em": "together in one ride."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1611516818236-8faa056fb659?auto=format&fit=crop&q=80",
+      "alt": "Large family gathered together outside a house",
+      "focus": "50% 35%"
+    },
+    "featured": true,
+    "order": 2,
+    "published": true
+  },
+  {
+    "slug": "airport-transfers",
+    "title": "Airport shuttle services",
+    "serviceName": "Airport Transfers",
+    "summary": "Group pickups and drop-offs at O'Hare and Midway for teams, conferences, wedding guests and tour groups.",
+    "tagline": {
+      "highlight": "O'Hare",
+      "rest": "& Midway,",
+      "em": "curb to hotel."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1753294141585-a34d9e243876?auto=format&fit=crop&q=80",
+      "alt": "Travelers walking through an O'Hare airport terminal",
+      "focus": "50% 45%"
+    },
+    "featured": true,
+    "order": 3,
+    "published": true
+  },
+  {
+    "slug": "corporate",
+    "title": "Business & corporate travel",
+    "serviceName": "Corporate",
+    "summary": "Employee shuttles, client pickups, offsites and company outings across Chicago and the suburbs.",
+    "tagline": {
+      "highlight": "Office",
+      "rest": "to offsite,",
+      "em": "right on schedule."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80",
+      "alt": "Charter coach on a downtown Chicago street",
+      "focus": "50% 60%"
+    },
+    "featured": true,
+    "order": 4,
+    "published": true
+  },
+  {
+    "slug": "church-groups",
+    "title": "Church group travel",
+    "serviceName": "Church Groups",
+    "summary": "Retreats, youth trips, mission outings and Sunday events, with room for the whole congregation.",
+    "tagline": {
+      "highlight": "Your congregation,",
+      "rest": "",
+      "em": "travelling together."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1758776426509-ce8772f42bbe?auto=format&fit=crop&q=80",
+      "alt": "Small wooden chapel surrounded by tall trees",
+      "focus": "50% 55%"
+    },
+    "featured": false,
+    "order": 5,
+    "published": true
+  },
+  {
+    "slug": "military",
+    "title": "Military transportation services",
+    "serviceName": "Military",
+    "summary": "Unit transport, base transfers, ceremonies and homecomings, handled on time and on your schedule.",
+    "tagline": {
+      "highlight": "Service members,",
+      "rest": "",
+      "em": "moved with care."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1786637602441-931b831748f1?auto=format&fit=crop&q=80",
+      "alt": "Smiling soldiers in uniform at a ceremony",
+      "focus": "50% 40%"
+    },
+    "featured": false,
+    "order": 6,
+    "published": true
+  },
+  {
+    "slug": "school-trips",
+    "title": "Educational & student trips",
+    "serviceName": "School Trips",
+    "summary": "Field trips, college tours and graduation events with safe, experienced drivers and on-time pickups.",
+    "tagline": {
+      "highlight": "Field trips",
+      "rest": "made easy,",
+      "em": "safe and on time."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1587232439648-04e7feaf1777?auto=format&fit=crop&q=80",
+      "alt": "Yellow school bus on the road",
+      "focus": "40% 50%"
+    },
+    "featured": false,
+    "order": 7,
+    "published": true
+  },
+  {
+    "slug": "sports-teams",
+    "title": "Sports team & fan travel",
+    "serviceName": "Sports Teams",
+    "summary": "Team and fan travel to games, tournaments and away matches, with room for gear and a driver who plans the route.",
+    "tagline": {
+      "highlight": "Team",
+      "rest": "and fans,",
+      "em": "game-day ready."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&q=80",
+      "alt": "Wrigley Field, home of the Chicago Cubs",
+      "focus": "50% 40%"
+    },
+    "featured": false,
+    "order": 8,
+    "published": true
+  },
+  {
+    "slug": "group-tours",
+    "title": "Group tours & travel packages",
+    "serviceName": "Group Tours",
+    "summary": "Sightseeing days and multi-stop travel packages: pick the stops, set the pace and leave the driving to us.",
+    "tagline": {
+      "highlight": "Your stops,",
+      "rest": "your pace,",
+      "em": "no parking needed."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&q=80",
+      "alt": "Visitors around Cloud Gate in Millennium Park",
+      "focus": "50% 55%"
+    },
+    "featured": false,
+    "order": 9,
+    "published": true
+  },
+  {
+    "slug": "artist-band",
+    "title": "Artist & band travel",
+    "serviceName": "Artist & Band",
+    "summary": "Getting artists, crew and equipment between hotels, venues, studios and the airport on tour days.",
+    "tagline": {
+      "highlight": "Crew",
+      "rest": "and gear,",
+      "em": "ready for showtime."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&q=80",
+      "alt": "Band performing on stage under blue concert lights",
+      "focus": "50% 50%"
+    },
+    "featured": false,
+    "order": 10,
+    "published": true
+  },
+  {
+    "slug": "resort-casino",
+    "title": "Resort & casino trips",
+    "serviceName": "Resort & Casino",
+    "summary": "Group outings to resorts and casinos, with a driver waiting to bring everyone home safely.",
+    "tagline": {
+      "highlight": "Day",
+      "rest": "or night out,",
+      "em": "we handle the ride."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&q=80",
+      "alt": "Illuminated slot machines on a casino resort floor",
+      "focus": "50% 50%"
+    },
+    "featured": false,
+    "order": 11,
+    "published": true
+  },
+  {
+    "slug": "clubs-organizations",
+    "title": "Club & organization travel",
+    "serviceName": "Clubs & Organizations",
+    "summary": "Outings, meetings and events for clubs, associations and nonprofits, from one trip to a full season.",
+    "tagline": {
+      "highlight": "Every member",
+      "rest": "aboard,",
+      "em": "one easy booking."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1772778899146-40ac70e8db9c?auto=format&fit=crop&q=80",
+      "alt": "Club members in matching t-shirts posing outdoors",
+      "focus": "50% 55%"
+    },
+    "featured": false,
+    "order": 12,
+    "published": true
+  },
+  {
+    "slug": "conventions",
+    "title": "Conventions",
+    "serviceName": "Conventions",
+    "summary": "Shuttles between hotels, McCormick Place and event venues for attendees, exhibitors and staff.",
+    "tagline": {
+      "highlight": "Hotel",
+      "rest": "to show floor,",
+      "em": "all event long."
+    },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1775314054195-85f31de0c944?auto=format&fit=crop&q=80",
+      "alt": "Busy convention hall with exhibitor booths and attendees",
+      "focus": "50% 50%"
+    },
+    "featured": false,
+    "order": 13,
+    "published": true
+  }
+]

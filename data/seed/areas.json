@@ -1,0 +1,132 @@
+{
+  "areas": [
+    {
+      "slug": "chicago-city",
+      "title": "Chicago",
+      "titleEm": "city",
+      "description": "Every neighborhood, from downtown to the city limits.",
+      "label": "City of Chicago",
+      "image": "https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&w=640&q=70",
+      "places": [
+        {
+          "name": "The Loop & River North",
+          "dropValue": "The Loop, Chicago, IL"
+        },
+        {
+          "name": "North Side",
+          "dropValue": "North Side, Chicago, IL"
+        },
+        {
+          "name": "South Side",
+          "dropValue": "South Side, Chicago, IL"
+        },
+        {
+          "name": "West Side",
+          "dropValue": "West Side, Chicago, IL"
+        },
+        {
+          "name": "O'Hare & Midway",
+          "dropValue": "O'Hare International Airport (ORD)"
+        }
+      ],
+      "order": 1,
+      "published": true
+    },
+    {
+      "slug": "north-suburbs",
+      "title": "North",
+      "titleEm": "suburbs",
+      "description": "North Shore and northwest towns, including Lake and McHenry counties.",
+      "label": "North & Northwest",
+      "image": "https://images.unsplash.com/photo-1753294141585-a34d9e243876?auto=format&fit=crop&w=640&q=70",
+      "places": [
+        {
+          "name": "Evanston",
+          "dropValue": "Evanston, IL"
+        },
+        {
+          "name": "Skokie",
+          "dropValue": "Skokie, IL"
+        },
+        {
+          "name": "Rosemont",
+          "dropValue": "Rosemont, IL"
+        },
+        {
+          "name": "Schaumburg",
+          "dropValue": "Schaumburg, IL"
+        },
+        {
+          "name": "Arlington Heights",
+          "dropValue": "Arlington Heights, IL"
+        }
+      ],
+      "order": 2,
+      "published": true
+    },
+    {
+      "slug": "west-suburbs",
+      "title": "West",
+      "titleEm": "suburbs",
+      "description": "DuPage and Kane county towns and corporate campuses.",
+      "label": "West suburbs",
+      "image": "https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?auto=format&fit=crop&w=640&q=70",
+      "places": [
+        {
+          "name": "Oak Park",
+          "dropValue": "Oak Park, IL"
+        },
+        {
+          "name": "Oak Brook",
+          "dropValue": "Oak Brook, IL"
+        },
+        {
+          "name": "Naperville",
+          "dropValue": "Naperville, IL"
+        },
+        {
+          "name": "Aurora",
+          "dropValue": "Aurora, IL"
+        }
+      ],
+      "order": 3,
+      "published": true
+    },
+    {
+      "slug": "south-suburbs",
+      "title": "South",
+      "titleEm": "suburbs",
+      "description": "South and southwest Cook County and Will County.",
+      "label": "South & Southwest",
+      "image": "https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&w=640&q=70",
+      "places": [
+        {
+          "name": "Oak Lawn",
+          "dropValue": "Oak Lawn, IL"
+        },
+        {
+          "name": "Orland Park",
+          "dropValue": "Orland Park, IL"
+        },
+        {
+          "name": "Tinley Park",
+          "dropValue": "Tinley Park, IL"
+        },
+        {
+          "name": "Joliet",
+          "dropValue": "Joliet, IL"
+        }
+      ],
+      "order": 4,
+      "published": true
+    }
+  ],
+  "counties": [
+    "Cook",
+    "DuPage",
+    "Lake",
+    "Will",
+    "Kane",
+    "McHenry"
+  ]
+}
