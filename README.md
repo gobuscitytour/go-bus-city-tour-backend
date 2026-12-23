@@ -56,7 +56,7 @@ backend/
 - Documents include both `_id` and `id`.
 
 ## Routes (base `/api/v1`)
-
+  
 ### Public (GETs send `Cache-Control: public, max-age=60, stale-while-revalidate=600`)
 
 | Method | Path | Notes |
