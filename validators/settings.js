@@ -16,6 +16,8 @@ export const settingsSchema = z.object({
   heroLead: text(600).optional(),
   serviceStrip: stringList(120).optional(),
   counties: stringList(80).optional(),
+  pricingLead: text(600).optional(),
+  pricingNotes: z.array(z.object({ title: text(120).optional(), text: text(1000).optional() })).max(12).optional(),
   social: z
     .object({
       instagram: text(500).optional(),

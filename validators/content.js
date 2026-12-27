@@ -1,4 +1,4 @@
-// zod schemas for the six content resources: `create` (required fields enforced) and `update` (partial).
+// zod schemas for the content resources: `create` (required fields enforced) and `update` (partial).
 // No zod defaults here on purpose: Mongoose applies defaults on create, and PATCH must not reset fields.
 import { z } from 'zod';
 import { text, reqText, slug, order, bool, image, seo, stringList } from './common.js';
@@ -78,6 +78,15 @@ const post = z.object({
   order: order.optional(),
 });
 
+const pricing = z.object({
+  name: reqText(120),
+  seats: text(40).optional(),
+  description: text(1000).optional(),
+  rates: z.array(z.object({ label: reqText(80), price: reqText(80) })).max(12).optional(),
+  order: order.optional(),
+  published: bool.optional(),
+});
+
 const pair = (schema) => ({ create: schema, update: schema.partial() });
 
 export const contentSchemas = {
@@ -87,4 +96,5 @@ export const contentSchemas = {
   areas: pair(area),
   reviews: pair(review),
   posts: pair(post),
+  pricing: pair(pricing),
 };

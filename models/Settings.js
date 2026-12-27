@@ -20,6 +20,9 @@ const SettingsSchema = new mongoose.Schema(
     heroLead: s,
     serviceStrip: { type: [String], default: [] },
     counties: { type: [String], default: [] },
+    // Text on the /pricing page (the prices themselves are the Pricing collection)
+    pricingLead: s,
+    pricingNotes: { type: [new mongoose.Schema({ title: s, text: s }, { _id: false })], default: [] },
     social: { instagram: s, facebook: s, tiktok: s, youtube: s, linkedin: s, x: s },
   },
   {

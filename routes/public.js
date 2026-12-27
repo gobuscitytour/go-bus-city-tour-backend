@@ -20,7 +20,7 @@ r.get('/', (req, res) => {
     data: {
       message: 'GoBus API is running',
       db: isDbConnected() ? 'connected' : 'disconnected',
-      try: ['hello', 'health/db', 'services', 'trip-options', 'faqs', 'areas', 'reviews', 'posts', 'settings'].map((x) => `${base}/${x}`),
+      try: ['hello', 'health/db', 'services', 'trip-options', 'faqs', 'areas', 'reviews', 'posts', 'pricing', 'settings'].map((x) => `${base}/${x}`),
     },
   });
 });
@@ -59,6 +59,7 @@ r.get('/trip-options', ...read, content.listTripOptions);
 r.get('/faqs', ...read, content.listFaqs);
 r.get('/areas', ...read, content.listAreas);
 r.get('/reviews', ...read, content.listReviews);
+r.get('/pricing', ...read, content.listPricing);
 r.get('/posts', ...read, content.listPosts);
 r.get('/posts/:slug', ...read, content.getPost);
 

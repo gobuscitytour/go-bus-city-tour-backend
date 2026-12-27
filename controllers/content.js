@@ -1,5 +1,5 @@
 // Content resources: admin CRUD config + public read handlers.
-import { Service, TripOption, Faq, Area, Review, Post, Settings } from '../models/index.js';
+import { Service, TripOption, Faq, Area, Review, Post, Pricing, Settings } from '../models/index.js';
 import { createCrud } from './crud.js';
 import { ApiError, ok, pagination } from '../utils/http.js';
 
@@ -9,6 +9,7 @@ export const resources = {
   faqs: createCrud({ Model: Faq, tag: 'faqs', searchFields: ['question', 'answer', 'category'] }),
   areas: createCrud({ Model: Area, tag: 'areas', searchFields: ['title', 'slug', 'label', 'description', 'places.name'] }),
   reviews: createCrud({ Model: Review, tag: 'reviews', searchFields: ['author', 'context', 'quoteHtml'] }),
+  pricing: createCrud({ Model: Pricing, tag: 'pricing', searchFields: ['name', 'seats', 'description'] }),
   posts: createCrud({
     Model: Post,
     tag: 'posts',
@@ -54,6 +55,10 @@ export async function listAreas(_req, res) {
 
 export async function listReviews(_req, res) {
   ok(res, await Review.find(PUBLIC).sort(ORDER));
+}
+
+export async function listPricing(_req, res) {
+  ok(res, await Pricing.find(PUBLIC).sort(ORDER));
 }
 
 export async function listPosts(req, res) {

@@ -49,7 +49,7 @@ r.get('/users/:id', owner, id, users.getUser);
 r.patch('/users/:id', owner, id, validate({ body: userUpdateSchema }), users.updateUser);
 r.delete('/users/:id', owner, id, users.deleteUser);
 
-// Content resources: services, trip-options, faqs, areas, reviews, posts.
+// Content resources: services, trip-options, faqs, areas, reviews, posts, pricing.
 for (const name of RESOURCE_NAMES) {
   const c = resources[name];
   const s = contentSchemas[name];

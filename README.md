@@ -68,6 +68,7 @@ backend/
 | GET | `/services` | `?featured=true` |
 | GET | `/services/:slug` | 404 if missing/unpublished |
 | GET | `/trip-options` | |
+| GET | `/pricing` | |
 | GET | `/faqs` | `?category=` |
 | GET | `/areas` | `{data:{areas, counties}}` |
 | GET | `/reviews` | |
@@ -96,7 +97,7 @@ pickup); hourly needs `hours`.
 
 ### Admin (`Authorization: Bearer <jwt>`)
 
-`:resource` = `services`, `trip-options`, `faqs`, `areas`, `reviews`, `posts`
+`:resource` = `services`, `trip-options`, `faqs`, `areas`, `reviews`, `posts`, `pricing`
 
 | Method | Path | Notes |
 |---|---|---|

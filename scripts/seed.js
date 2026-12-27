@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mongoose from 'mongoose';
 import { env } from '../config/env.js';
-import { Service, TripOption, Faq, Area, Review, Post, Settings, AdminUser } from '../models/index.js';
+import { Service, TripOption, Faq, Area, Review, Post, Pricing, Settings, AdminUser } from '../models/index.js';
 import { contentSchemas } from '../validators/content.js';
 import { settingsSchema } from '../validators/settings.js';
 
@@ -49,15 +49,15 @@ async function main() {
   await mongoose.connect(env.MONGODB_URI, { dbName: env.MONGODB_DB || undefined, serverSelectionTimeoutMS: 15000 });
   console.log(`[seed] connected to ${mongoose.connection.name}`);
 
-  const content = [Service, TripOption, Faq, Area, Review, Post, Settings];
+  const content = [Service, TripOption, Faq, Area, Review, Post, Pricing, Settings];
   if (fresh) {
     console.log('[seed] --fresh: wiping content collections');
     await Promise.all(content.map((M) => M.deleteMany({})));
   }
   await Promise.all([...content, AdminUser].map((M) => M.createIndexes()));
 
-  const [services, tripOptions, faqs, areasFile, reviews, posts, settings] = await Promise.all(
-    ['services.json', 'trip-options.json', 'faqs.json', 'areas.json', 'reviews.json', 'posts.json', 'settings.json'].map(readJson)
+  const [services, tripOptions, faqs, areasFile, reviews, posts, pricing, settings] = await Promise.all(
+    ['services.json', 'trip-options.json', 'faqs.json', 'areas.json', 'reviews.json', 'posts.json', 'pricing.json', 'settings.json'].map(readJson)
   );
 
   await upsertMany(Service, 'services', services, (d) => ({ slug: d.slug }));
@@ -66,13 +66,19 @@ async function main() {
   await upsertMany(Area, 'areas', areasFile.areas || [], (d) => ({ slug: d.slug }));
   await upsertMany(Review, 'reviews', reviews, (d) => ({ quoteHtml: d.quoteHtml }));
   await upsertMany(Post, 'posts', posts, (d) => ({ slug: d.slug }));
+  await upsertMany(Pricing, 'pricing', pricing, (d) => ({ name: d.name }));
 
   const s = settingsSchema.parse({ ...settings, counties: areasFile.counties || [] });
   const hasSettings = await Settings.exists({ key: 'site', siteName: { $nin: ['', null] } });
   if (force || !hasSettings) {
     await Settings.updateOne({ key: 'site' }, { $set: s, $setOnInsert: { key: 'site' } }, { upsert: true });
     console.log('  settings      saved (incl. counties)');
-  } else console.log('  settings      already has content, left as it is');
+  } else {
+    console.log('  settings      already has content, left as it is');
+    // Databases filled before the pricing page existed: add its text once.
+    const r = await Settings.updateOne({ key: 'site', pricingLead: { $exists: false } }, { $set: { pricingLead: s.pricingLead, pricingNotes: s.pricingNotes } });
+    if (r.modifiedCount) console.log('  settings      pricing page text added');
+  }
 
   for (const email of env.ADMIN_EMAILS) {
     const r = await AdminUser.updateOne({ email }, { $setOnInsert: { email, role: 'owner', active: true } }, { upsert: true });

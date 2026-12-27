@@ -19,6 +19,21 @@
     "Private Chicago tours",
     "Hourly charters"
   ],
+  "pricingLead": "Typical price ranges for each bus. Share your itinerary and we'll send the exact price for your trip.",
+  "pricingNotes": [
+    {
+      "title": "Estimates only",
+      "text": "Use these ranges to plan your budget. They are based on trips within 30 miles of Chicago. Your final quote depends on the date, itinerary and demand."
+    },
+    {
+      "title": "Not included",
+      "text": "Tolls, parking, permits, driver gratuity and driver lodging on multi-day trips."
+    },
+    {
+      "title": "Daily rate",
+      "text": "Covers up to 10 hours of service per day. Extra hours use the additional-hour range, and DOT limits on driver hours apply."
+    }
+  ],
   "social": {
     "instagram": "",
     "facebook": "",
