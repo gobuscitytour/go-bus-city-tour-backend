@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { isDbConnected } from '../config/db.js';
+import { dbStatus, isDbConnected } from '../config/db.js';
 import { requireDb, honeypot, publicCache } from '../middleware/guards.js';
 import { formLimiter } from '../middleware/rateLimit.js';
 import { validate } from '../middleware/validate.js';
@@ -11,6 +11,32 @@ import { createQuote } from '../controllers/quotes.js';
 import { createMessage } from '../controllers/messages.js';
 
 const r = Router();
+
+// Opening the API root in a browser: say it is running and where to look next.
+r.get('/', (req, res) => {
+  const base = req.baseUrl;
+  res.set('Cache-Control', 'no-store');
+  res.json({
+    data: {
+      message: 'GoBus API is running',
+      db: isDbConnected() ? 'connected' : 'disconnected',
+      try: ['hello', 'health/db', 'services', 'trip-options', 'faqs', 'areas', 'reviews', 'posts', 'settings'].map((x) => `${base}/${x}`),
+    },
+  });
+});
+
+// Quick "is the API up?" check.
+r.get('/hello', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ data: { message: 'Hello from the GoBus API', time: new Date().toISOString() } });
+});
+
+// Pings MongoDB: 200 when it answers, 503 when it does not.
+r.get('/health/db', async (_req, res) => {
+  const db = await dbStatus();
+  res.set('Cache-Control', 'no-store');
+  res.status(db.connected ? 200 : 503).json({ data: db });
+});
 
 // Health is never cached and never needs the DB.
 r.get('/health', (_req, res) => {

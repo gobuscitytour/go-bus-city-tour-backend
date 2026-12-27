@@ -10,6 +10,7 @@ const service = z.object({
   summary: text(1000).optional(),
   tagline: z.object({ highlight: text(120).optional(), rest: text(200).optional(), em: text(200).optional() }).optional(),
   image: image.optional(),
+  menu: z.object({ show: bool.optional(), label: text(80).optional(), note: text(120).optional() }).optional(),
   featured: bool.optional(),
   order: order.optional(),
   published: bool.optional(),

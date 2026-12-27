@@ -16,7 +16,12 @@
     },
     "featured": true,
     "order": 1,
-    "published": true
+    "published": true,
+    "menu": {
+      "show": true,
+      "label": "Wedding shuttles",
+      "note": "Ceremony, reception, hotels"
+    }
   },
   {
     "slug": "family-reunions",
@@ -54,7 +59,12 @@
     },
     "featured": true,
     "order": 3,
-    "published": true
+    "published": true,
+    "menu": {
+      "show": true,
+      "label": "Airport transfers",
+      "note": "O'Hare & Midway groups"
+    }
   },
   {
     "slug": "corporate",
@@ -73,7 +83,12 @@
     },
     "featured": true,
     "order": 4,
-    "published": true
+    "published": true,
+    "menu": {
+      "show": true,
+      "label": "Corporate & events",
+      "note": "Shuttles, conferences, outings"
+    }
   },
   {
     "slug": "church-groups",
@@ -130,7 +145,12 @@
     },
     "featured": false,
     "order": 7,
-    "published": true
+    "published": true,
+    "menu": {
+      "show": true,
+      "label": "School & student trips",
+      "note": "Field trips, college tours"
+    }
   },
   {
     "slug": "sports-teams",
@@ -149,7 +169,12 @@
     },
     "featured": false,
     "order": 8,
-    "published": true
+    "published": true,
+    "menu": {
+      "show": true,
+      "label": "Sports teams",
+      "note": "Games and tournaments"
+    }
   },
   {
     "slug": "group-tours",
@@ -168,7 +193,12 @@
     },
     "featured": false,
     "order": 9,
-    "published": true
+    "published": true,
+    "menu": {
+      "show": true,
+      "label": "Private group tours",
+      "note": "Your own sightseeing day"
+    }
   },
   {
     "slug": "artist-band",

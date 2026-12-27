@@ -9,13 +9,31 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "node --watch server.js",
+    "dev": "nodemon server.js",
     "start": "node server.js",
     "seed": "node scripts/seed.js",
     "seed:fresh": "node scripts/seed.js --fresh",
+    "images": "node scripts/images-to-cloudinary.js",
     "check": "node scripts/check.js"
   },
+  "nodemonConfig": {
+    "watch": [
+      "server.js",
+      ".env",
+      "config",
+      "controllers",
+      "middleware",
+      "models",
+      "routes",
+      "services",
+      "utils",
+      "validators"
+    ],
+    "ext": "js,json,env",
+    "delay": 300
+  },
   "dependencies": {
+    "@vercel/functions": "^4.0.8",
     "compression": "^1.8.2",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
@@ -28,5 +46,8 @@
     "morgan": "^1.12.1",
     "nodemailer": "^10.6.7",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

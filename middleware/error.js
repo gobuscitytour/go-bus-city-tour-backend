@@ -24,7 +24,7 @@ function normalize(err) {
     return new ApiError(409, 'duplicate_key', `A record with this ${fields.join(', ') || 'value'} already exists`, { fields, value: err.keyValue });
   }
   if (err?.type === 'entity.parse.failed') return new ApiError(400, 'invalid_json', 'Request body is not valid JSON');
-  if (err?.type === 'entity.too.large') return new ApiError(413, 'payload_too_large', 'Request body is too large');
+  if (err?.type === 'entity.too.large') return new ApiError(413, 'payload_too_large', 'This file is too large');
   if (err instanceof mongoose.Error.MongooseServerSelectionError || err?.name === 'MongoNotConnectedError') {
     return new ApiError(503, 'db_unavailable', 'Database is not available');
   }

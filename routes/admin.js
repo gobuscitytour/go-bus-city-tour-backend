@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import { noStore } from '../middleware/guards.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
@@ -13,6 +13,8 @@ import { getSettings, updateSettings } from '../controllers/settings.js';
 import * as quotes from '../controllers/quotes.js';
 import * as messages from '../controllers/messages.js';
 import * as users from '../controllers/users.js';
+import { uploadAdminImage } from '../controllers/uploads.js';
+import { MAX_IMAGE_BYTES } from '../services/cloudinary.js';
 import { getStats } from '../controllers/stats.js';
 
 const r = Router();
@@ -26,6 +28,8 @@ r.get('/stats', getStats);
 
 r.get('/settings', getSettings);
 r.put('/settings', validate({ body: settingsSchema }), updateSettings);
+
+r.post('/uploads', express.raw({ type: 'image/*', limit: MAX_IMAGE_BYTES }), uploadAdminImage);
 
 r.get('/quotes', validate({ query: quoteListQuery }), quotes.listQuotes);
 r.get('/quotes/:id', id, quotes.getQuote);

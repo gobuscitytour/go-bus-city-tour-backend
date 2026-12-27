@@ -13,6 +13,11 @@ const ServiceSchema = new mongoose.Schema(
       em: { type: String, trim: true, default: '' },
     },
     image: { type: ImageSchema, default: () => ({}) },
+    menu: {
+      show: { type: Boolean, default: false }, // listed in the header dropdown and footer
+      label: { type: String, trim: true, default: '' }, // empty = title
+      note: { type: String, trim: true, default: '' },
+    },
     featured: { type: Boolean, default: false },
     order: { type: Number, default: 0 },
     published: { type: Boolean, default: true },

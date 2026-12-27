@@ -1,7 +1,7 @@
-// npm run seed            upsert all seed JSON (data/seed/*.json) into MongoDB, matched by slug/key
+// npm run seed            load data/seed/*.json into collections that are still EMPTY (admin edits are never touched)
+// npm run seed -- --force  overwrite: put the original text back over existing items, matched by slug/key
 // npm run seed -- --fresh  wipe the content collections first (quotes, messages and users are never wiped)
 //
-// Seeded fields are overwritten on every run; documents created in the admin panel are left alone.
 // Emails in ADMIN_EMAILS are also created as active owners if missing.
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -14,6 +14,8 @@ import { settingsSchema } from '../validators/settings.js';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'seed');
 const fresh = process.argv.includes('--fresh');
+
+const force = fresh || process.argv.includes('--force');
 
 const readJson = async (file) => JSON.parse(await fs.readFile(path.join(dir, file), 'utf8'));
 
@@ -29,6 +31,10 @@ function parseAll(name, items) {
 }
 
 async function upsertMany(Model, name, items, keyOf) {
+  if (!force && (await Model.exists({}))) {
+    console.log(`  ${name.padEnd(13)} already has content, left as it is`);
+    return;
+  }
   const docs = parseAll(name, items);
   const ops = docs.map((doc) => ({ updateOne: { filter: keyOf(doc), update: { $set: doc }, upsert: true } }));
   const res = ops.length ? await Model.bulkWrite(ops, { ordered: true }) : { upsertedCount: 0, modifiedCount: 0 };
@@ -62,8 +68,11 @@ async function main() {
   await upsertMany(Post, 'posts', posts, (d) => ({ slug: d.slug }));
 
   const s = settingsSchema.parse({ ...settings, counties: areasFile.counties || [] });
-  await Settings.updateOne({ key: 'site' }, { $set: s, $setOnInsert: { key: 'site' } }, { upsert: true });
-  console.log('  settings      singleton upserted (incl. counties)');
+  const hasSettings = await Settings.exists({ key: 'site', siteName: { $nin: ['', null] } });
+  if (force || !hasSettings) {
+    await Settings.updateOne({ key: 'site' }, { $set: s, $setOnInsert: { key: 'site' } }, { upsert: true });
+    console.log('  settings      saved (incl. counties)');
+  } else console.log('  settings      already has content, left as it is');
 
   for (const email of env.ADMIN_EMAILS) {
     const r = await AdminUser.updateOne({ email }, { $setOnInsert: { email, role: 'owner', active: true } }, { upsert: true });

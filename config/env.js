@@ -44,6 +44,11 @@ const schema = z.object({
   MOOVS_API_BASE: str('https://api-production-v2.moovs.app/v0').transform((v) => v.replace(/\/+$/, '')),
   MOOVS_API_TOKEN: str(''),
 
+  CLOUDINARY_CLOUD_NAME: str(''),
+  CLOUDINARY_API_KEY: str(''),
+  CLOUDINARY_API_SECRET: str(''),
+  CLOUDINARY_FOLDER: str('gobus').transform((v) => v.replace(/^\/+|\/+$/g, '')),
+
   RATE_LIMIT_WINDOW_MIN: int(15),
   RATE_LIMIT_MAX: int(10),
 });
@@ -64,6 +69,7 @@ export const env = Object.freeze({
   dbConfigured: Boolean(e.MONGODB_URI),
   authConfigured: Boolean(e.JWT_SECRET),
   mailConfigured: Boolean(e.SMTP_HOST),
+  cloudinaryConfigured: Boolean(e.CLOUDINARY_CLOUD_NAME && e.CLOUDINARY_API_KEY && e.CLOUDINARY_API_SECRET),
   moovsConfigured: Boolean(e.MOOVS_API_TOKEN),
   devLoginEnabled: e.NODE_ENV === 'development' && e.ALLOW_DEV_LOGIN,
 });
@@ -75,5 +81,6 @@ export function warnMissingConfig(log = console) {
   if (!env.GOOGLE_CLIENT_ID) log.warn('[env] GOOGLE_CLIENT_ID is empty: POST /auth/google is disabled.');
   if (!env.mailConfigured) log.warn('[env] SMTP_HOST is empty: emails are skipped (logged only).');
   if (!env.REVALIDATE_SECRET || !env.FRONTEND_REVALIDATE_URL) log.warn('[env] REVALIDATE_SECRET or FRONTEND_REVALIDATE_URL is empty: frontend revalidation is skipped.');
+  if (!env.cloudinaryConfigured) log.warn('[env] CLOUDINARY_ values are missing: image upload is switched off.');
   if (!env.moovsConfigured) log.warn('[env] MOOVS_API_TOKEN is empty: "push to Moovs" returns moovs_not_configured.');
 }

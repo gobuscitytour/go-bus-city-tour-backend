@@ -1,5 +1,6 @@
 import { Quote } from '../models/index.js';
 import { ApiError, ok, created, escapeRegex, pagination, clientIp } from '../utils/http.js';
+import { inBackground } from '../utils/background.js';
 import { notifyQuote } from '../services/mailer.js';
 import { pushQuoteToMoovs } from '../services/moovs.js';
 
@@ -13,7 +14,7 @@ export async function createQuote(req, res) {
     meta: { ip: clientIp(req), userAgent: (req.get('user-agent') || '').slice(0, 500), page: page || req.get('referer') || '' },
   });
   // Emails run after the response; failures are logged only.
-  notifyQuote(quote.toObject()).catch((err) => console.error('[quotes] notify failed:', err.message));
+  inBackground(notifyQuote(quote.toObject()).catch((err) => console.error('[quotes] notify failed:', err.message)));
   created(res, { id: String(quote._id) });
 }
 

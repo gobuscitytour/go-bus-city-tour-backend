@@ -9,7 +9,7 @@ panel (`admin/`). The contract (models, routes, envelopes, env vars) is `../ARCH
 cd backend
 npm install
 cp .env.example .env     # already created; fill in the empty values
-npm run dev              # node --watch server.js  -> http://localhost:4000/api/v1
+npm run dev              # nodemon server.js       -> http://localhost:4000/api/v1
 ```
 
 The server starts even with an empty `.env`:
@@ -23,7 +23,7 @@ The server starts even with an empty `.env`:
 | `REVALIDATE_SECRET` / `FRONTEND_REVALIDATE_URL` | frontend revalidation is skipped |
 | `MOOVS_API_TOKEN` | `POST /admin/quotes/:id/moovs` returns `503 moovs_not_configured` |
 
-Scripts: `npm run dev` (watch mode), `npm start` (production), `npm run seed`,
+Scripts: `npm run dev` (nodemon: restarts when code or `.env` changes), `npm start` (production), `npm run seed`,
 `npm run seed:fresh`, `npm run check` (syntax-checks every `.js` file).
 
 ## Folder map
@@ -61,6 +61,8 @@ backend/
 
 | Method | Path | Notes |
 |---|---|---|
+| GET | `/hello` | `{data:{message, time}}`: quick check that the API is up |
+| GET | `/health/db` | pings MongoDB: `200` with `{data:{configured, state, connected, name, pingMs}}`, `503` when not connected |
 | GET | `/health` | `{data:{status, db, uptime}}`, never cached |
 | GET | `/settings` | singleton |
 | GET | `/services` | `?featured=true` |
@@ -121,7 +123,9 @@ After every content create/update/delete/reorder and settings PUT the API calls
 ## Seeding
 
 ```bash
-npm run seed            # upsert data/seed/*.json (by slug / key / question), settings singleton + counties
+npm run seed            # load data/seed/*.json into collections that are still empty (admin edits are kept)
+npm run seed -- --force # overwrite: put the original text back over existing items
+npm run images          # copy all content images to Cloudinary and save the new links in MongoDB
 npm run seed:fresh      # wipe content collections first (quotes, messages, users are kept)
 ```
 
@@ -137,3 +141,9 @@ Seed data is validated with the same zod schemas as the admin API before writing
    `POST /api/v1/auth/dev-login {"email": "<an ADMIN_EMAILS address>"}`.
 
 Editors can manage content, quotes and messages; only owners can manage users.
+
+## Vercel
+
+`server.js` exports the Express app for Vercel and only opens a port elsewhere. The database connects on the
+first request, and emails / website refreshes run through `waitUntil`. Uploads are limited to 4 MB (Vercel's
+request limit is 4.5 MB). Set the variables from `.env.example` in the Vercel project, then redeploy.

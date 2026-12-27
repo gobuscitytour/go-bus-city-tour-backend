@@ -1,5 +1,6 @@
 import { Message } from '../models/index.js';
 import { ApiError, ok, created, escapeRegex, pagination, clientIp } from '../utils/http.js';
+import { inBackground } from '../utils/background.js';
 import { notifyMessage } from '../services/mailer.js';
 
 // POST /contact (public)
@@ -9,7 +10,7 @@ export async function createMessage(req, res) {
     status: 'new',
     meta: { ip: clientIp(req), userAgent: (req.get('user-agent') || '').slice(0, 500) },
   });
-  notifyMessage(message.toObject()).catch((err) => console.error('[contact] notify failed:', err.message));
+  inBackground(notifyMessage(message.toObject()).catch((err) => console.error('[contact] notify failed:', err.message)));
   created(res, { id: String(message._id) });
 }
 
