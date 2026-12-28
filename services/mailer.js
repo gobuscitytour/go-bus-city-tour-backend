@@ -75,7 +75,7 @@ function quoteRows(q) {
     ['Stops', q.stops],
     ['Passengers', q.passengers],
     ['Service', q.service],
-    ['Notes', q.notes],
+    ['Special request', q.notes],
   ];
   return rows.filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== '');
 }

@@ -40,7 +40,7 @@ export function createApp() {
   const api = express.Router();
   // On Vercel there is no start-up step: the first request opens the connection, later ones reuse it.
   // The quick "is it up?" checks do not wait for it.
-  if (process.env.VERCEL) api.use((req, res, next) => (['/', '/hello', '/health'].includes(req.path) ? next() : ensureDb(req, res, next)));
+  if (process.env.VERCEL) api.use((req, res, next) => (['/', '/hello', '/health', '/geocode'].includes(req.path) ? next() : ensureDb(req, res, next)));
   api.use('/auth', authRoutes);
   api.use('/admin', adminRoutes);
   api.use('/', publicRoutes);

@@ -4,11 +4,13 @@ import { requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { listQuery, reorderBody, idParams } from '../validators/common.js';
 import { contentSchemas } from '../validators/content.js';
+import { agentSchema } from '../validators/agent.js';
 import { settingsSchema } from '../validators/settings.js';
 import { quoteUpdateSchema, quoteListQuery } from '../validators/quote.js';
 import { messageUpdateSchema, messageListQuery } from '../validators/message.js';
 import { userCreateSchema, userUpdateSchema } from '../validators/auth.js';
 import { resources, RESOURCE_NAMES } from '../controllers/content.js';
+import { getAgent, updateAgent } from '../controllers/agent.js';
 import { getSettings, updateSettings } from '../controllers/settings.js';
 import * as quotes from '../controllers/quotes.js';
 import * as messages from '../controllers/messages.js';
@@ -28,6 +30,8 @@ r.get('/stats', getStats);
 
 r.get('/settings', getSettings);
 r.put('/settings', validate({ body: settingsSchema }), updateSettings);
+r.get('/agent', getAgent);
+r.put('/agent', validate({ body: agentSchema }), updateAgent);
 
 r.post('/uploads', express.raw({ type: 'image/*', limit: MAX_IMAGE_BYTES }), uploadAdminImage);
 

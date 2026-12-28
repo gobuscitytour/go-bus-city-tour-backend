@@ -4,7 +4,7 @@
     "seats": "38",
     "description": "A comfortable fit for mid-size groups, from wedding guests to team trips.",
     "rates": [
-      { "label": "5-hr minimum", "price": "$845–$1,145" },
+      { "label": "4-hr minimum", "price": "$845–$1,145" },
       { "label": "Additional hour", "price": "$155–$200" },
       { "label": "Daily rate (10 hrs)", "price": "$1,495–$2,095" }
     ],
@@ -16,7 +16,7 @@
     "seats": "54–56",
     "description": "Our full-size coach, so a large group can ride together in one bus.",
     "rates": [
-      { "label": "5-hr minimum", "price": "$945–$1,245" },
+      { "label": "4-hr minimum", "price": "$945–$1,245" },
       { "label": "Additional hour", "price": "$170–$220" },
       { "label": "Daily rate (10 hrs)", "price": "$1,645–$2,245" }
     ],

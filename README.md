@@ -57,7 +57,7 @@ backend/
 
 ## Routes (base `/api/v1`)
   
-### Public (GETs send `Cache-Control: public, max-age=60, stale-while-revalidate=600`)
+### Public (GETs send `Cache-Control: no-store`)
 
 | Method | Path | Notes |
 |---|---|---|
@@ -65,9 +65,11 @@ backend/
 | GET | `/health/db` | pings MongoDB: `200` with `{data:{configured, state, connected, name, pingMs}}`, `503` when not connected |
 | GET | `/health` | `{data:{status, db, uptime}}`, never cached |
 | GET | `/settings` | singleton |
+| GET | `/agent` | chat agent (`title`, `status`, `active`) |
 | GET | `/services` | `?featured=true` |
 | GET | `/services/:slug` | 404 if missing/unpublished |
 | GET | `/trip-options` | |
+| POST | `/geocode` | `{q}` → `[{title, sub, lat, lon}]`: suggestions in Chicagoland. Google Places when `GOOGLE_MAPS_API_KEY` is set (`meta.source: google`, no coordinates), otherwise US Census street addresses |
 | GET | `/pricing` | |
 | GET | `/faqs` | `?category=` |
 | GET | `/areas` | `{data:{areas, counties}}` |
@@ -108,7 +110,8 @@ pickup); hourly needs `hours`.
 | PATCH | `/admin/:resource/:id` | partial update |
 | DELETE | `/admin/:resource/:id` | |
 | PATCH | `/admin/:resource/reorder` | `{ids:[...]}` → `order = index + 1` |
-| GET / PUT | `/admin/settings` | PUT merges provided fields |
+| GET / PUT | `/admin/agent` | chat agent, with the private `persona` |
+| GET / PUT | `/admin/settings` | PUT merges provided fields (`about` is replaced as a whole) |
 | GET | `/admin/quotes` | `?status&q&page&limit` |
 | GET / PATCH / DELETE | `/admin/quotes/:id` | PATCH `{status, adminNotes}` |
 | POST | `/admin/quotes/:id/moovs` | push to Moovs (409 if already pushed) |

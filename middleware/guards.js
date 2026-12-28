@@ -23,12 +23,8 @@ export function honeypot(req, res, next) {
   next();
 }
 
-// Contract: public GETs are cacheable.
-export function publicCache(req, res, next) {
-  if (req.method === 'GET') res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=600');
-  next();
-}
-
+// Public reads use this too: the website keeps its own copy and refreshes it after an admin edit.
+// If Vercel's CDN also cached the API, that refresh would fetch the old content again.
 export function noStore(_req, res, next) {
   res.set('Cache-Control', 'no-store');
   next();

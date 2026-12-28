@@ -43,6 +43,7 @@ const schema = z.object({
 
   MOOVS_API_BASE: str('https://api-production-v2.moovs.app/v0').transform((v) => v.replace(/\/+$/, '')),
   MOOVS_API_TOKEN: str(''),
+  GOOGLE_MAPS_API_KEY: str(''),
 
   CLOUDINARY_CLOUD_NAME: str(''),
   CLOUDINARY_API_KEY: str(''),

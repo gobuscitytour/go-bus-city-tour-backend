@@ -6,6 +6,7 @@ export { Review } from './Review.js';
 export { Pricing } from './Pricing.js';
 export { Post } from './Post.js';
 export { Settings } from './Settings.js';
+export { Agent, AGENT_STATUSES } from './Agent.js';
 export { Quote, QUOTE_STATUSES, QUOTE_TRIP_TYPES, QUOTE_SOURCES } from './Quote.js';
 export { Message, MESSAGE_STATUSES } from './Message.js';
 export { AdminUser, ADMIN_ROLES } from './AdminUser.js';

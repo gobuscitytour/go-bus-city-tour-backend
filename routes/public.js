@@ -1,13 +1,17 @@
 import { Router } from 'express';
+import { z } from 'zod';
 import { dbStatus, isDbConnected } from '../config/db.js';
-import { requireDb, honeypot, publicCache } from '../middleware/guards.js';
-import { formLimiter } from '../middleware/rateLimit.js';
+import { requireDb, honeypot, noStore } from '../middleware/guards.js';
+import { formLimiter, searchLimiter } from '../middleware/rateLimit.js';
 import { validate } from '../middleware/validate.js';
 import { quoteCreateSchema } from '../validators/quote.js';
 import { messageCreateSchema } from '../validators/message.js';
 import * as content from '../controllers/content.js';
 import { getSettings } from '../controllers/settings.js';
+import { getPublicAgent } from '../controllers/agent.js';
 import { createQuote } from '../controllers/quotes.js';
+import { geocode } from '../controllers/geocode.js';
+import { reqText } from '../validators/common.js';
 import { createMessage } from '../controllers/messages.js';
 
 const r = Router();
@@ -20,7 +24,7 @@ r.get('/', (req, res) => {
     data: {
       message: 'GoBus API is running',
       db: isDbConnected() ? 'connected' : 'disconnected',
-      try: ['hello', 'health/db', 'services', 'trip-options', 'faqs', 'areas', 'reviews', 'posts', 'pricing', 'settings'].map((x) => `${base}/${x}`),
+      try: ['hello', 'health/db', 'services', 'trip-options', 'faqs', 'areas', 'reviews', 'posts', 'pricing', 'settings', 'agent'].map((x) => `${base}/${x}`),
     },
   });
 });
@@ -50,9 +54,10 @@ r.get('/health', (_req, res) => {
   });
 });
 
-// Public reads: cacheable, DB required.
-const read = [publicCache, requireDb];
+// Public reads: always fresh, DB required.
+const read = [noStore, requireDb];
 r.get('/settings', ...read, getSettings);
+r.get('/agent', ...read, getPublicAgent);
 r.get('/services', ...read, content.listServices);
 r.get('/services/:slug', ...read, content.getService);
 r.get('/trip-options', ...read, content.listTripOptions);
@@ -62,6 +67,9 @@ r.get('/reviews', ...read, content.listReviews);
 r.get('/pricing', ...read, content.listPricing);
 r.get('/posts', ...read, content.listPosts);
 r.get('/posts/:slug', ...read, content.getPost);
+
+// Address search for the quote forms (no DB needed).
+r.post('/geocode', searchLimiter, validate({ body: z.object({ q: reqText(200) }) }), geocode);
 
 // Forms: rate limit -> honeypot -> validation -> DB check -> save.
 r.post('/quotes', formLimiter, honeypot, validate({ body: quoteCreateSchema }), requireDb, createQuote);

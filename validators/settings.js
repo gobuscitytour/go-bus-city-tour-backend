@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { text, stringList, email } from './common.js';
+import { text, reqText, image, stringList, email } from './common.js';
 
 // PUT /admin/settings: every field optional, provided fields are merged into the singleton.
 export const settingsSchema = z.object({
@@ -18,6 +18,19 @@ export const settingsSchema = z.object({
   counties: stringList(80).optional(),
   pricingLead: text(600).optional(),
   pricingNotes: z.array(z.object({ title: text(120).optional(), text: text(1000).optional() })).max(12).optional(),
+  about: z
+    .object({
+      image: image.optional(),
+      badgeTitle: text(60).optional(),
+      badgeEm: text(60).optional(),
+      badgeText: text(120).optional(),
+      eyebrow: text(80).optional(),
+      title: reqText(120),
+      titleEm: text(120).optional(),
+      text: text(4000).optional(),
+      points: z.array(z.object({ title: reqText(80), text: text(400).optional() })).max(6).optional(),
+    })
+    .optional(),
   social: z
     .object({
       instagram: text(500).optional(),

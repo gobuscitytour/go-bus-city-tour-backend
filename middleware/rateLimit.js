@@ -13,6 +13,9 @@ export const formLimiter = rateLimit({
   limit: env.RATE_LIMIT_MAX,
 });
 
+// Address search while typing.
+export const searchLimiter = rateLimit({ ...base, windowMs: 60 * 1000, limit: 60 });
+
 // Sign-in endpoints.
 export const authLimiter = rateLimit({
   ...base,

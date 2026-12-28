@@ -62,7 +62,7 @@ export function buildRequestBody(q, contactId) {
   const start = `${q.date}T${q.time}:00`;
   const noteParts = [];
   if (q.stops) noteParts.push(`Stops: ${q.stops}`);
-  if (q.notes) noteParts.push(`Notes: ${q.notes}`);
+  if (q.notes) noteParts.push(`Special request: ${q.notes}`);
 
   const trip = {
     trip_type: TRIP_TYPE[q.tripType],
